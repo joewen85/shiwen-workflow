@@ -1,3 +1,4 @@
+import { createPostgresAccount, PostgresAccountConflict } from '@/storage/database/postgres-auth';
 import { usesPostgres } from '@/storage/database/backend';
 import { isActiveSuperAdmin } from '@/storage/database/super-admin';
 import { getAccountPermissions, getRolePermissions } from '@/storage/database/account-access';
@@ -79,14 +80,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: '用户名只能包含中英文、数字、点、下划线或短横线' }, { status: 400 });
   }
   if (username.length > 40) return NextResponse.json({ error: '用户名不能超过40个字符' }, { status: 400 });
-  if (password.length < 6) return NextResponse.json({ error: '密码长度不能少于6位' }, { status: 400 });
-
-  const { data: existingUser } = await serviceClient
-    .from('profiles')
-    .select('id')
-    .ilike('username', username)
-    .maybeSingle();
-  if (existingUser) return NextResponse.json({ error: '用户名已存在' }, { status: 400 });
+  if (password.length < 6 || password.length > 1024) {
+    return NextResponse.json({ error: '密码长度必须为 6 到 1024 位' }, { status: 400 });
+  }
 
   const { data: role } = await serviceClient
     .from('roles')
@@ -96,11 +92,38 @@ export async function POST(req: NextRequest) {
   if (!role) return NextResponse.json({ error: '所选角色不存在' }, { status: 400 });
 
   const internalEmail = usernameToInternalEmail(username);
+  if (usesPostgres()) {
+    try {
+      const created = await createPostgresAccount(
+        internalEmail, password, { username, display_name: displayName, phone },
+        false, body.must_change_password === true, roleId,
+      );
+      return NextResponse.json({
+        success: true,
+        user: { id: created.id, username, display_name: displayName, role_id: roleId },
+      });
+    } catch (error) {
+      if (error instanceof PostgresAccountConflict) {
+        return NextResponse.json({ error: error.message }, { status: 409 });
+      }
+      if (typeof error === 'object' && error && 'code' in error && error.code === '23505') {
+        return NextResponse.json({ error: '登录标识已被认证账号占用，请核对账号归属' }, { status: 409 });
+      }
+      return NextResponse.json({ error: '创建账号失败，请稍后重试' }, { status: 500 });
+    }
+  }
+
+  const { data: existingUser } = await serviceClient
+    .from('profiles')
+    .select('id')
+    .ilike('username', username)
+    .maybeSingle();
+  if (existingUser) return NextResponse.json({ error: '用户名已存在' }, { status: 400 });
+
   const { data: created, error: createError } = await serviceClient.auth.admin.createUser({
     email: internalEmail,
     password,
     email_confirm: true,
-    ...(body.must_change_password && { app_metadata: { must_change_password: true } }),
     user_metadata: { username, display_name: displayName, phone },
   });
 

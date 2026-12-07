@@ -345,6 +345,8 @@ export const useStore = create<Store>((set) => ({
 
 `db:migrate` 初始化 schema 和内置角色。已有 Supabase 用户、业务数据和文件需单独迁移。
 
+迁移旧用户资料时保留 `public.profiles.id` 原 UUID。超级管理员可在「用户管理 → 重置密码」为只有资料记录的旧用户补建 PostgreSQL 登录账号。若超级管理员也缺少登录账号，将新密码通过标准输入交给 `pnpm db:create-admin --restore-profile <用户 UUID>`，指定已启用的超级管理员资料。遇到登录邮箱被另一 UUID 占用，先核对旧账号归属。
+
 如果登录提示数据库尚未初始化，请确认迁移命令与应用进程使用同一个 `DATABASE_URL`。`pnpm db:check` 只检查连接，业务表和认证表由 `pnpm db:migrate` 创建。如果登录提示权限不足，请检查运行账号是否具有认证 schema 的访问权限以及认证表和用户资料表所需的权限。应用日志中的 `PostgreSQL authentication failed` 会记录失败操作和错误码。
 
 **Supabase 模式**

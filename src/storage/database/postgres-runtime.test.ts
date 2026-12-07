@@ -15,6 +15,8 @@ import { GET as getWorkbench, POST as saveWorkbench } from '../../app/api/activi
 import { GET as getLibrary, POST as addLibraryEntry } from '../../app/api/resource-library/route';
 import { usernameToInternalEmail } from '../../lib/internal-account';
 import { mkdtemp, rm } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createPostgresAccount, findPostgresUser } from './postgres-auth';
@@ -296,4 +298,68 @@ test('PostgreSQL mode supports sign-in, RBAC, data access, library and sign-out'
   assert.equal((await logout(request('/api/auth/session', { method: 'DELETE', headers: { cookie } }))).status, 200);
   assert.equal(await findPostgresUser(session.access_token), null);
   assert.equal((await getProfile(request('/api/profile', { headers }))).status, 401);
+});
+
+
+test('restores migrated profiles by UUID and rolls back incomplete account creation', { skip: !testUrl }, async (t) => {
+  const pool = getPostgresPool();
+  const ids = { superAdmin: randomUUID(), employee: randomUUID(), duplicate: randomUUID(), orphan: randomUUID(), inactive: randomUUID() };
+  t.after(async () => {
+    await pool.query('delete from public.profiles where id = any($1::uuid[])', [Object.values(ids)]);
+    await pool.query('delete from workflow_auth.accounts where id = $1', [ids.orphan]);
+  });
+  await pool.query(
+    `insert into public.profiles(id, username, display_name, email, phone, role_id, is_active) values
+       ($1, 'legacy-admin', '旧管理员', null, null, 'role-super-admin', true),
+       ($2, '旧员工', '原员工姓名', 'original@example.test', '123', 'role-admin', true),
+       ($3, 'duplicate-email', '邮箱冲突', 'orphan@example.test', null, 'role-user', true),
+       ($4, 'inactive-admin', '停用的管理员', null, null, 'role-super-admin', false)`,
+    [ids.superAdmin, ids.employee, ids.duplicate, ids.inactive],
+  );
+
+  await pool.query(
+    'insert into workflow_auth.accounts(id, email, password_hash) values ($1, $2, $3)',
+    [ids.orphan, 'orphan@example.test', 'legacy-placeholder'],
+  );
+  const password = 'test-restored-password';
+  const restore = (id: string) => spawnSync(process.execPath, ['--import', 'tsx', 'scripts/create-postgres-admin.ts',
+    '--restore-profile', id], { cwd: previousDirectory, encoding: 'utf8', input: password });
+  assert.equal(restore(ids.employee).status, 1);
+  assert.equal(restore(ids.inactive).status, 1);
+  const restored = restore(ids.superAdmin);
+  assert.equal(restored.status, 0, restored.stderr);
+
+  const signIn = (email: string) => login(request('/api/auth/session', {
+    method: 'POST', body: JSON.stringify({ email, password }),
+  }));
+  const adminLogin = await signIn('legacy-admin');
+  assert.equal(adminLogin.status, 200);
+  const { session } = await adminLogin.json();
+  assert.equal(session.user.id, ids.superAdmin);
+  const headers = { 'x-session': session.access_token };
+  const reset = (id: string) => resetPassword(request('/api/users/password', {
+    method: 'POST', headers, body: JSON.stringify({ id, password }),
+  }));
+  assert.equal((await reset(ids.employee)).status, 200);
+  assert.equal((await reset(ids.duplicate)).status, 409);
+  assert.equal((await signIn('旧员工')).status, 200);
+  const emailLogin = await signIn('original@example.test');
+  const { session: employeeSession } = await emailLogin.json();
+  assert.equal(employeeSession.user.id, ids.employee);
+  assert.equal(employeeSession.user.user_metadata.display_name, '原员工姓名');
+  const employeeProfile = await getProfile(request('/api/profile', {
+    headers: { 'x-session': employeeSession.access_token },
+  }));
+  assert.equal((await employeeProfile.json()).role_name, 'admin');
+
+  await pool.query('update public.profiles set username = $1, display_name = $2 where id = $3',
+    ['新员工名', '新显示名称', ids.employee]);
+  assert.equal((await signIn('旧员工')).status, 401);
+  const renamed = await signIn('新员工名');
+  assert.equal((await renamed.json()).session.user.user_metadata.display_name, '新显示名称');
+
+  await assert.rejects(createPostgresAccount('orphan@example.test', password,
+    { username: 'lost-account', display_name: 'lost-account' }), { code: '23505' });
+  const orphan = await pool.query("select 1 from public.profiles where username = 'lost-account'");
+  assert.equal(orphan.rowCount, 0);
 });

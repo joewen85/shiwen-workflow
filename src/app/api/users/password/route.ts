@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { usesPostgres } from '@/storage/database/backend';
-import { resetPostgresPassword } from '@/storage/database/postgres-auth';
+import { PostgresAccountConflict, resetPostgresPassword } from '@/storage/database/postgres-auth';
 import { isActiveSuperAdmin } from '@/storage/database/super-admin';
 import { getSupabaseClient } from '@/storage/database/supabase-client';
 
@@ -44,7 +44,10 @@ export async function POST(request: NextRequest) {
     }
 
     return NextResponse.json({ message: '密码已重置' });
-  } catch {
+  } catch (error) {
+    if (error instanceof PostgresAccountConflict) {
+      return NextResponse.json({ error: error.message }, { status: 409 });
+    }
     return NextResponse.json({ error: '密码重置失败，请稍后重试' }, { status: 500 });
   }
 }

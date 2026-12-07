@@ -16,7 +16,7 @@ export default function LoginPage() {
   const [passwordChanged, setPasswordChanged] = useState(false);
   const { signIn, signOut, session, isAuthenticated, isLoading: authLoading } = useAuth();
   const mustChangePassword = session?.user.app_metadata?.must_change_password === true;
-  const { isLoading: configLoading } = useSupabaseConfig();
+  const { config, isLoading: configLoading } = useSupabaseConfig();
   const router = useRouter();
 
   useEffect(() => {
@@ -41,8 +41,9 @@ export default function LoginPage() {
     setLoading(true);
 
     const identifier = loginName.trim();
-    const loginEmail = identifier.includes('@') ? identifier : usernameToInternalEmail(identifier);
-    const result = await signIn(loginEmail, password);
+    const login = identifier.includes('@') || (config && 'provider' in config)
+      ? identifier : usernameToInternalEmail(identifier);
+    const result = await signIn(login, password);
     if (result.error) {
       if (result.error.includes('Invalid login credentials')) {
         setError('用户名或密码错误');
