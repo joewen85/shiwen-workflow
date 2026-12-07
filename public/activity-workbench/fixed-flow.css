@@ -1,0 +1,94 @@
+/* 固定流程仅扩展日常工作登记；颜色、字体和控件继承当前工作台。 */
+body.fixed-flow-workspace-mode .shell > :is(#productSchedule,#allTasksGantt,#departmentCompare,#activityStoreExecution,.activity,.bottom){display:none!important}
+#fixedFlowWorkspace[hidden],#fixedFlowWorkspace .fixed-flow-detail-row[hidden]{display:none!important}
+.fixed-flow-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px}
+.fixed-flow-nav-main,.fixed-flow-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.fixed-flow-nav .btn.active{border-color:#377ef1;background:#17355d;color:#fff}
+.fixed-flow-nav-note{color:var(--muted);font-size:12px}
+.fixed-flow-workspace{min-height:260px}
+.fixed-flow-view[hidden]{display:none!important}
+.fixed-flow-view-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.fixed-flow-view-head h2{margin:0;font-size:18px}
+.fixed-flow-view-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.fixed-flow-filters{display:grid;grid-template-columns:minmax(220px,1fr) repeat(3,minmax(150px,.38fr));gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:#0e1723}
+.fixed-flow-filters input,.fixed-flow-filters select,.fixed-flow-toolbar select,.fixed-flow-toolbar input{height:34px;min-width:0;border:1px solid #304157;border-radius:8px;background:#0d1723;color:#dce8f7;padding:0 9px;font-size:12px;outline:0}
+.fixed-flow-filters input:focus,.fixed-flow-filters select:focus,.fixed-flow-toolbar select:focus,.fixed-flow-toolbar input:focus{border-color:#4d8dff;box-shadow:0 0 0 2px #4d8dff2f}
+.fixed-flow-table-wrap{max-width:100%;overflow:auto}
+.fixed-flow-table{width:100%;min-width:1450px;border-collapse:collapse;table-layout:fixed;font-size:12px}
+.fixed-flow-table th{height:38px;padding:0 8px;border-right:1px solid #27384c;border-bottom:1px solid #31455f;background:#0d1723;color:#a9bdd5;text-align:left;font-weight:700}
+.fixed-flow-table td{height:48px;padding:7px 8px;border-right:1px solid #25364a;border-bottom:1px solid #25364a;background:#111b29;color:#dce7f5;vertical-align:middle}
+.fixed-flow-table tr:hover>td{background:#142133}
+.fixed-flow-table th:last-child,.fixed-flow-table td:last-child{border-right:0}
+.fixed-flow-table .fixed-flow-name{font-weight:700;color:#fff}
+.fixed-flow-table .fixed-flow-name small{display:block;margin-top:3px;color:#7d94af;font-size:10px;font-weight:400}
+.fixed-flow-tag,.fixed-flow-state,.fixed-flow-step-tag{display:inline-flex;align-items:center;justify-content:center;border-radius:7px;padding:4px 7px;white-space:nowrap;font-size:11px;font-weight:700}
+.fixed-flow-tag{background:#29204b;color:#bca8ff}
+.fixed-flow-state{background:#152b4d;color:#86b7ff}
+.fixed-flow-state.done{background:#153526;color:#61dfa3}
+.fixed-flow-state.pending{background:#3a2a10;color:#ffbd38}
+.fixed-flow-step-tag{background:#172d4e;color:#8ebcff}
+.fixed-flow-step-tag.fixed-flow-step-family,.fixed-flow-node-number.fixed-flow-step-family{background:var(--ff-step-bg);color:var(--ff-step-fg);box-shadow:inset 0 0 0 1px var(--ff-step-border)}
+.fixed-flow-expand{width:28px;height:28px;border:0;background:transparent;color:#8ebcff}
+.fixed-flow-detail-row>td{height:auto!important;padding:0!important;background:#0b1420!important}
+.fixed-flow-detail{padding:10px 14px 14px}
+.fixed-flow-detail-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;padding:8px 10px;border:1px solid #2a405e;border-radius:8px;background:#15233a;color:#9fc3f4}
+.fixed-flow-task-table{width:100%;min-width:1100px;border-collapse:collapse;font-size:12px}
+.fixed-flow-task-table th,.fixed-flow-task-table td{height:38px;padding:6px 8px;border-right:1px solid #25364a;border-bottom:1px solid #25364a;text-align:left}
+.fixed-flow-task-table th{background:#0d1723;color:#a9bdd5}
+.fixed-flow-task-table td{background:#111b29;color:#dce7f5}
+.fixed-flow-task-table th:last-child,.fixed-flow-task-table td:last-child{border-right:0}
+.fixed-flow-icon{display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid #405875;border-radius:7px;background:#142235;color:#8fc1ff;padding:0}
+.fixed-flow-icon.danger{border-color:#5b2d39;background:#2a1520;color:#ff7185}
+.fixed-flow-empty{padding:42px;text-align:center;color:#8294aa}
+.fixed-flow-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:14px}
+.fixed-flow-template-card{min-width:0;border:1px solid #293b50;border-radius:10px;background:#0e1825;padding:12px}
+.fixed-flow-template-card.selected{border-color:#4d8dff;box-shadow:0 0 0 1px #4d8dff44}
+.fixed-flow-template-card-head{display:flex;justify-content:space-between;gap:8px}
+.fixed-flow-template-card h3{margin:0;font-size:14px}
+.fixed-flow-template-meta{display:flex;gap:5px;margin:10px 0 8px;flex-wrap:wrap}
+.fixed-flow-template-path{display:block;min-height:32px;color:#9fb0c3;font-size:11px;line-height:1.5}
+.fixed-flow-template-actions{display:flex;gap:6px;margin-top:10px}
+.fixed-flow-dialog{width:min(1180px,calc(100% - 24px));max-height:94vh}
+.fixed-flow-dialog .modal-head{position:sticky;top:0;z-index:3;background:#111926}
+.fixed-flow-dialog .form{max-height:calc(94vh - 140px)}
+.fixed-flow-toolbar{display:grid;grid-template-columns:minmax(220px,1fr) 220px auto;gap:8px;align-items:center;margin-bottom:12px}
+.fixed-flow-basic-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.fixed-flow-basic-grid .field label,.fixed-flow-task-form .field label{font-size:11px}
+.fixed-flow-basic-grid input,.fixed-flow-basic-grid select,.fixed-flow-task-form input,.fixed-flow-task-form select,.fixed-flow-task-form textarea{width:100%;min-height:34px;border:1px solid #31445b;border-radius:8px;background:#0d1723;color:#eef4ff;padding:6px 8px;font-size:12px;outline:0}
+.fixed-flow-basic-grid input:focus,.fixed-flow-basic-grid select:focus,.fixed-flow-task-form input:focus,.fixed-flow-task-form select:focus,.fixed-flow-task-form textarea:focus{border-color:#4d8dff;box-shadow:0 0 0 2px #4d8dff2f}
+.fixed-flow-structure{position:relative;padding:14px;border:1px solid #2a405e;border-radius:11px;background:#101b29;overflow:auto}
+.fixed-flow-edges{position:absolute;inset:0;pointer-events:none;fill:none;stroke:#405875;stroke-width:1.5}
+.fixed-flow-stage{position:relative;display:flex;align-items:stretch;justify-content:center;gap:10px;padding:10px 0}
+.fixed-flow-stage.fixed-flow-lane-stage{display:grid}
+.fixed-flow-lane-stage .fixed-flow-node{grid-row:1;width:100%;max-width:360px;min-width:0;justify-self:center;box-sizing:border-box}
+.fixed-flow-node{position:relative;flex:1;max-width:360px;min-width:190px;padding:9px;border:1px solid #334966;border-left:3px solid #4d8dff;border-radius:9px;background:#111e2d}
+.fixed-flow-stage.branch .fixed-flow-node{border-left-color:#9b7bff;background:#181a36}
+.fixed-flow-node-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px}
+.fixed-flow-node-number{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;border-radius:999px;background:#17355d;color:#8ebcff;font-size:11px;font-weight:700}
+.fixed-flow-node input{width:100%;height:34px;border:1px solid #31445b;border-radius:7px;background:#0d1723;color:#eef4ff;padding:0 8px}
+.fixed-flow-node-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:5px;margin-top:7px}
+.fixed-flow-node-actions button{height:27px;border:1px solid #405875;border-radius:6px;background:#142235;color:#9fc3f4;padding:0 7px;font-size:11px}
+.fixed-flow-node-actions button[data-fixed-flow-delete-step]{border-color:#5b2d39;background:#2a1520;color:#ff7185}
+.fixed-flow-editor-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.fixed-flow-editor-bottom span{color:#8294aa;font-size:11px}
+.fixed-flow-task-forms{display:grid;gap:8px}
+.fixed-flow-task-form{border:1px solid #293b50;border-radius:9px;background:#0e1825}
+.fixed-flow-task-form[open]{border-color:#4d8dff}
+.fixed-flow-task-form summary{display:grid;grid-template-columns:50px minmax(170px,1fr) 110px 110px 24px;gap:8px;align-items:center;min-height:48px;padding:8px 10px;cursor:pointer;list-style:none}
+.fixed-flow-task-form summary::-webkit-details-marker{display:none}
+.fixed-flow-task-form-body{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:10px;border-top:1px solid #293b50}
+.fixed-flow-task-form-body .full{grid-column:1/-1}
+.fixed-flow-task-form-body .span2{grid-column:span 2}
+.fixed-flow-date-note{display:flex;align-items:center;color:#8294aa;font-size:11px}
+.fixed-flow-summary-card{display:block!important;border-color:#4d8dff!important;background:#102033!important;padding:0!important}
+.fixed-flow-summary-main{display:grid;grid-template-columns:auto minmax(160px,1.3fr) minmax(150px,1fr) 92px 28px;align-items:center;gap:7px;padding:9px}
+.fixed-flow-summary-info strong{display:block;color:#fff;font-size:13px}
+.fixed-flow-summary-info small{display:block;margin-top:3px;color:#8da3bd;font-size:11px}
+.fixed-flow-summary-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#9fb0c3;font-size:11px}
+.fixed-flow-summary-toggle{height:30px;border:1px solid #405875;border-radius:7px;background:#142235;color:#8fc1ff;padding:0 9px}
+.fixed-flow-summary-detail{padding:8px;border-top:1px solid #2a405e;background:#0b1624}
+.fixed-flow-summary-detail[hidden]{display:none!important}
+#departmentCompare .compact-task.fixed-flow-child-task{display:none!important}
+body:not(.daily-workspace) .fixed-flow-nav,body:not(.daily-workspace) .fixed-flow-workspace{display:none!important}
+@media(max-width:1050px){.fixed-flow-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.fixed-flow-basic-grid,.fixed-flow-task-form-body{grid-template-columns:repeat(2,minmax(0,1fr))}.fixed-flow-filters{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.fixed-flow-nav,.fixed-flow-view-head,.fixed-flow-editor-bottom,.fixed-flow-detail-toolbar{align-items:flex-start;flex-direction:column}.fixed-flow-cards,.fixed-flow-basic-grid,.fixed-flow-task-form-body,.fixed-flow-filters,.fixed-flow-toolbar{grid-template-columns:1fr}.fixed-flow-stage{flex-direction:column}.fixed-flow-node{max-width:none}.fixed-flow-task-form summary{grid-template-columns:42px 1fr 24px}.fixed-flow-task-form summary>:nth-child(3),.fixed-flow-task-form summary>:nth-child(4){display:none}.fixed-flow-summary-main{grid-template-columns:auto 1fr auto}.fixed-flow-summary-main>.fixed-flow-summary-meta{grid-column:1/-1}}

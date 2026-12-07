@@ -1,0 +1,15 @@
+dc98aae01d04138d78c3f9e5e15a6142998a9c67dead66fff541c3c556d27d97  public/activity-workbench/index.html
+e4d183f3e1f80eb71d355840a0a9fc1b38d2f95bb050755edddf0ad2b2f3cee1  src/app/(dashboard)/layout.tsx
+c039e4b5113096d59660a9fb7b438c5bca49f38aa8f0b0dca9ca59619bd81d77  src/app/(dashboard)/product-development/layout.tsx
+eb75c68066cde4163dec17949e299ded1c7ad1dcf7d01cbfbcdf4aa368b7c465  src/app/(dashboard)/product-development/page.tsx
+166013638ea423e517dbea2dca6d8424a2e56515c09fee5a74c93d3902c4c48a  src/app/(dashboard)/product-development/ideas/page.tsx
+1e0f5e9b1a4e4635a6d94ec469fd5a4dff3e9b3456b0e42980cfcf253412eb32  src/app/(dashboard)/product-development/schedule/page.tsx
+21dc8bcc909071ef65104cba40ebd3c3c658a776632858438924db25790705e0  src/app/(dashboard)/workflow/page.tsx
+3a2afdc00d993fd5e86aa0921de23c34e5cfaab101ec7a91049fbd72775241d0  src/app/(dashboard)/workflow/workflow-registration.tsx
+cac044382ab7e9d3a974855e43b4febf764a6254477e9f56d20755aac2582044  src/app/api/activity-workbench/route.ts
+935b5a2a150228f2a4811e38d0ad575170ee54997064e93c86c46e1d63956bb9  src/app/api/import-tasks/route.ts
+3a39f48113fde9ababf126e3487b30d3e8ff9edc122564ffb46279cd14b26786  src/app/api/workflows/route.ts
+fc68eb3db12b74b77eec9b40a082f5ec6e09e0c91e7df0369f41661fc2544e13  src/app/api/workflows/[id]/route.ts
+025c00a02e20f3977f82f43892d4077c5c744cd20b73f52af7a0390b3df4a334  src/components/activity-workbench-frame.tsx
+d123a1be8a22f16b88825a9a438509f016959c79f8d01b60bac41a6820b21781  src/lib/product-development.ts
+03d6cc5bdd2a49cbdfb873b7a1f0b30ae99202937029ae077dd631a0960d70ac  src/lib/task-board-data.ts

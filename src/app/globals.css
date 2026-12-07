@@ -1,0 +1,1039 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-editorial: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --paper: #0b111a;
+  --paper-raised: #111a27;
+  --paper-muted: #162131;
+  --warm-line: #27364b;
+  --warm-ink: #f4f7fb;
+  --warm-copy: #c7d0dc;
+  --warm-muted: #7f8b9d;
+  --bamboo: #3b82f6;
+  --bamboo-soft: #172b49;
+  --app-canvas: #080d14;
+  --app-surface: rgba(15, 23, 35, 0.96);
+  --app-border: rgba(111, 136, 171, 0.20);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--warm-ink);
+  background: var(--app-canvas);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 全站视觉系统：深色石墨底、东方留白与克制的编辑感 */
+.app-shell {
+  background:
+    radial-gradient(circle at 84% -6%, rgba(59, 130, 246, 0.085), transparent 32rem),
+    radial-gradient(circle at 18% 100%, rgba(139, 92, 246, 0.055), transparent 36rem),
+    var(--app-canvas);
+}
+
+.apple-sidebar {
+  background: linear-gradient(180deg, #0d141f, #091019) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.065);
+  box-shadow: 14px 0 36px rgba(0, 0, 0, 0.22);
+}
+
+.apple-sidebar nav {
+  padding: 12px 0 20px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.22) transparent;
+}
+
+.apple-sidebar nav > div {
+  margin-bottom: 6px;
+}
+
+/* 一级菜单 */
+.apple-sidebar nav > a,
+.apple-sidebar nav > div > button {
+  position: relative;
+  width: calc(100% - 20px) !important;
+  min-height: 40px;
+  margin: 3px 10px;
+  padding: 8px 12px !important;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #cbd5e1;
+  font-size: 13.5px !important;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+/* 二级菜单 */
+.apple-sidebar nav > div > a,
+.apple-sidebar nav > div > div > button {
+  position: relative;
+  width: calc(100% - 34px) !important;
+  min-height: 31px;
+  margin: 3px 10px 3px 24px;
+  padding: 5px 10px !important;
+  border-radius: 8px;
+  color: #8f9bad;
+  font-size: 12.5px !important;
+  font-weight: 500;
+}
+
+/* 三级菜单（扑克/固定工作/每日巡店内部） */
+.apple-sidebar nav > div > div > a {
+  position: relative;
+  width: calc(100% - 48px) !important;
+  min-height: 29px;
+  margin: 3px 10px 3px 38px;
+  padding: 4px 9px !important;
+  border-radius: 7px;
+  color: #718096;
+  font-size: 12px !important;
+}
+
+.apple-sidebar nav > div > div {
+  position: relative;
+}
+
+.apple-sidebar nav > div > div::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 5px;
+  bottom: 5px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.apple-sidebar nav a:hover,
+.apple-sidebar nav button:hover {
+  color: #fffaf1 !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+}
+
+.apple-sidebar nav a[class~="bg-[#1e293b]"] {
+  color: #ffffff !important;
+  border-color: rgba(96, 165, 250, 0.34);
+  background: linear-gradient(100deg, rgba(37, 99, 235, 0.96), rgba(29, 78, 216, 0.91)) !important;
+  box-shadow: 0 7px 18px rgba(30, 64, 175, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+
+.apple-sidebar nav button[class~="bg-[#1e293b]"] {
+  color: #dbeafe !important;
+  border-color: rgba(96, 165, 250, 0.20);
+  background: rgba(30, 64, 175, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.apple-sidebar nav a[class~="bg-[#1e293b]"]::before,
+.apple-sidebar nav button[class~="bg-[#1e293b]"]::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 25%;
+  width: 3px;
+  height: 50%;
+  border-radius: 99px;
+  background: #dbeafe;
+  box-shadow: 0 0 9px rgba(147, 197, 253, 0.40);
+}
+
+.apple-sidebar nav button[class~="bg-[#1e293b]"]::before {
+  background: #60a5fa;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.35);
+}
+
+.apple-sidebar nav svg {
+  opacity: 0.88;
+}
+
+.apple-topbar {
+  background: rgba(9, 15, 24, 0.90) !important;
+  border-color: rgba(255, 255, 255, 0.07) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+  backdrop-filter: saturate(150%) blur(18px);
+  -webkit-backdrop-filter: saturate(150%) blur(18px);
+}
+
+.apple-page {
+  background: transparent !important;
+  color: var(--warm-ink);
+  padding: 24px clamp(20px, 2.5vw, 38px) 42px !important;
+}
+
+.apple-card,
+.apple-page [data-slot="card"] {
+  border-color: var(--app-border) !important;
+  border-radius: 14px !important;
+  background: var(--app-surface) !important;
+  color: var(--warm-ink) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.apple-page [data-slot="card"]::before {
+  content: "";
+  position: absolute;
+  inset: 17px auto auto 0;
+  width: 3px;
+  height: 24px;
+  border-radius: 0 2px 2px 0;
+  background: #3b82f6;
+  opacity: 0.86;
+}
+
+.apple-page :where(.rounded-xl, .rounded-2xl).border {
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+.apple-page button,
+.apple-page input,
+.apple-page textarea,
+.apple-page select {
+  border-radius: 9px;
+}
+
+.apple-page button {
+  transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.apple-page button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+.apple-page input:focus,
+.apple-page textarea:focus,
+.apple-page select:focus {
+  border-color: rgba(10, 132, 255, 0.72) !important;
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.13);
+}
+
+@media (max-width: 900px) {
+  .apple-page { padding: 16px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apple-page button { transition: none; }
+}
+
+/* 三级字体系统：标题宋体、正文黑体、注释宽字距 */
+.apple-page h1,
+.apple-page h2,
+.apple-page h3 {
+  color: var(--warm-ink);
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.apple-page h1 { font-size: 24px; line-height: 1.32; }
+.apple-page h2 { font-size: 18px; line-height: 1.38; }
+.apple-page h3 { font-size: 16px; line-height: 1.42; }
+
+.apple-page > [class*="bg-slate-900"],
+.apple-page > [class*="bg-[#0f172a]"] {
+  background: transparent !important;
+}
+
+.apple-page [data-slot="card-title"] {
+  color: var(--warm-ink) !important;
+  font-family: var(--font-editorial);
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.text-primary { color: var(--warm-ink); }
+.text-secondary { color: var(--warm-copy); }
+.text-muted { color: var(--warm-muted); }
+.text-subtle { color: #aaa193; }
+
+.apple-page label {
+  color: var(--warm-copy);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* 卡片正文只调整结构文本；按钮、徽章继续使用自己的语义颜色 */
+.apple-page [data-slot="card"] :where(h1, h2, h3, h4, h5, h6, p, label),
+.apple-page [data-slot="card"] :where([data-slot="card-title"], [data-slot="card-description"]) {
+  color: var(--warm-ink) !important;
+}
+
+.apple-page [data-slot="card"] :where(p, [data-slot="card-description"]) {
+  color: var(--warm-muted) !important;
+}
+
+.apple-page [data-slot="card"] .text-white:not([class*="bg-"]),
+.apple-page [data-slot="table-cell"] .text-white:not([class*="bg-"]) {
+  color: var(--warm-ink) !important;
+}
+
+.apple-page [data-slot="card"] .text-slate-300,
+.apple-page [data-slot="card"] .text-slate-400 {
+  color: var(--warm-copy) !important;
+}
+
+/* 表格：米白表头、清晰墨色、轻斑马纹，不再使用土灰色块 */
+.apple-page [data-slot="table-container"] {
+  border-color: rgba(112, 101, 85, 0.16) !important;
+  border-radius: 16px !important;
+  background: rgba(252, 249, 243, 0.72) !important;
+  box-shadow: 0 8px 24px rgba(69, 59, 46, 0.045);
+}
+
+.apple-page [data-slot="table-header"],
+.apple-page [data-slot="table-header"] tr {
+  border-color: var(--warm-line) !important;
+  background: var(--paper-muted) !important;
+}
+
+.apple-page [data-slot="table-row"] {
+  border-color: rgba(216, 208, 194, 0.68) !important;
+  background: rgba(252, 249, 243, 0.68) !important;
+}
+
+.apple-page [data-slot="table-body"] tr:nth-child(even) {
+  background: rgba(239, 232, 218, 0.48) !important;
+}
+
+.apple-page [data-slot="table-row"]:hover {
+  background: rgba(223, 233, 227, 0.64) !important;
+}
+
+.apple-page [data-slot="table-head"] {
+  color: #91a0b3 !important;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.apple-page [data-slot="table-cell"] {
+  color: #e6edf6 !important;
+  font-size: 12.5px;
+}
+
+/* 筛选与表单：纸张底、内嵌标题、竹青聚焦 */
+.apple-page [data-slot="input"],
+.apple-page [data-slot="select-trigger"],
+.apple-page textarea,
+.apple-page select {
+  border-color: #d2c9ba !important;
+  background: rgba(252, 249, 243, 0.94) !important;
+  color: var(--warm-ink) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 3px 10px rgba(69, 59, 46, 0.035);
+}
+
+.apple-page input::placeholder,
+.apple-page textarea::placeholder {
+  color: #aaa193 !important;
+}
+
+.apple-page input:focus,
+.apple-page textarea:focus,
+.apple-page select:focus,
+.apple-page [data-slot="select-trigger"]:focus {
+  border-color: rgba(73, 102, 93, 0.72) !important;
+  box-shadow: 0 0 0 3px rgba(73, 102, 93, 0.11) !important;
+}
+
+.apple-page select option {
+  color: var(--warm-ink);
+  background: var(--paper-raised);
+}
+
+/* 弹出层位于页面根节点之外，需要单独声明暖色主题 */
+[data-slot="select-content"] {
+  border-color: var(--warm-line) !important;
+  background: rgba(252, 249, 243, 0.985) !important;
+  color: var(--warm-ink) !important;
+}
+
+[data-slot="select-item"] {
+  color: var(--warm-copy) !important;
+}
+
+[data-slot="select-item"]:focus {
+  background: var(--bamboo-soft) !important;
+  color: var(--warm-ink) !important;
+}
+
+[data-slot="dialog-content"] {
+  border-color: var(--warm-line) !important;
+  background: rgba(252, 249, 243, 0.99) !important;
+  color: var(--warm-ink) !important;
+}
+
+[data-slot="dialog-content"] :where(h1, h2, h3, h4, p, label),
+[data-slot="dialog-title"] {
+  color: var(--warm-ink) !important;
+}
+
+[data-slot="dialog-content"] .text-white:not([class*="bg-"]) {
+  color: var(--warm-ink) !important;
+}
+
+[data-slot="dialog-content"] :where(.text-slate-300, .text-slate-400) {
+  color: var(--warm-copy) !important;
+}
+
+[data-slot="dialog-content"] :where(input, textarea, [data-slot="select-trigger"]) {
+  border-color: #d2c9ba !important;
+  background: var(--paper-raised) !important;
+  color: var(--warm-ink) !important;
+}
+
+/* 日常登记专项：修复深色文字冲突，并提升筛选区与表格阅读性 */
+.daily-register-page {
+  min-height: 100%;
+  padding: 6px 2px 28px !important;
+  background: transparent !important;
+  color: var(--warm-ink) !important;
+}
+
+.daily-register-page > div:first-child {
+  padding: 10px 4px 2px;
+}
+
+.daily-register-page > .bg-slate-800,
+.daily-register-page > div.bg-slate-800 {
+  border: 1px solid rgba(112, 101, 85, 0.16) !important;
+  border-radius: 20px !important;
+  background: rgba(252, 249, 243, 0.88) !important;
+  box-shadow: 0 12px 30px rgba(69, 59, 46, 0.055);
+}
+
+.daily-register-page > .bg-slate-800:nth-of-type(2) {
+  padding: 18px !important;
+}
+
+.daily-register-page h1,
+.daily-register-page h2,
+.daily-register-page p,
+.daily-register-page td,
+.daily-register-page th {
+  color: var(--warm-ink) !important;
+}
+
+.daily-register-page p,
+.daily-register-page .text-slate-400 {
+  color: var(--warm-muted) !important;
+}
+
+.daily-register-page [class*="border-slate-7"],
+.daily-register-page [class*="border-slate-6"] {
+  border-color: rgba(216, 208, 194, 0.78) !important;
+}
+
+.daily-register-page [data-slot="table-cell"] .text-slate-300,
+.daily-register-page [data-slot="table-cell"] .text-slate-400 {
+  color: var(--warm-copy) !important;
+}
+
+.daily-register-page button[data-variant="ghost"] {
+  color: var(--warm-copy) !important;
+}
+
+.daily-register-page button[data-variant="ghost"]:hover {
+  color: var(--warm-ink) !important;
+  background: var(--paper-muted) !important;
+}
+
+/* 常见筛选面板使用统一纸张层次 */
+.apple-page .rounded-lg.border.bg-slate-800,
+.apple-page .rounded-xl.border.bg-slate-800 {
+  border-color: rgba(112, 101, 85, 0.16) !important;
+  background: rgba(252, 249, 243, 0.88) !important;
+  box-shadow: 0 10px 26px rgba(69, 59, 46, 0.05);
+}
+
+.apple-page .rounded-lg.border.bg-slate-800 :where(h1, h2, h3, h4, th, td),
+.apple-page .rounded-xl.border.bg-slate-800 :where(h1, h2, h3, h4, th, td),
+.apple-page .rounded-lg.border.bg-slate-800 .text-white:not([class*="bg-"]),
+.apple-page .rounded-xl.border.bg-slate-800 .text-white:not([class*="bg-"]) {
+  color: var(--warm-ink) !important;
+}
+
+.apple-page .rounded-lg.border.bg-slate-800 .text-slate-300,
+.apple-page .rounded-lg.border.bg-slate-800 .text-slate-400,
+.apple-page .rounded-xl.border.bg-slate-800 .text-slate-300,
+.apple-page .rounded-xl.border.bg-slate-800 .text-slate-400 {
+  color: var(--warm-copy) !important;
+}
+
+.apple-page [data-slot="table-container"]::-webkit-scrollbar,
+.apple-sidebar nav::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.apple-page [data-slot="table-container"]::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 99px;
+  background: rgba(139, 132, 120, 0.42);
+  background-clip: padding-box;
+}
+
+.apple-sidebar nav::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 99px;
+  background: rgba(216, 208, 194, 0.22);
+  background-clip: padding-box;
+}
+
+/* 深色编辑主题校正层：保持信息密度，同时确保所有业务页文字可读 */
+.apple-page :where(.rounded-xl, .rounded-2xl).border {
+  border-color: var(--app-border) !important;
+}
+
+.apple-page [data-slot="card"],
+.apple-card {
+  background: linear-gradient(145deg, rgba(17, 26, 39, 0.98), rgba(12, 19, 29, 0.98)) !important;
+  border-color: var(--app-border) !important;
+}
+
+.apple-page [data-slot="card"] :where(h1, h2, h3, h4, h5, h6, label),
+.apple-page [data-slot="card-title"] {
+  color: var(--warm-ink) !important;
+}
+
+.apple-page [data-slot="card"] :where(p, [data-slot="card-description"]),
+.apple-page [data-slot="card"] :where(.text-slate-300, .text-slate-400) {
+  color: var(--warm-muted) !important;
+}
+
+.apple-page [data-slot="table-container"] {
+  border-color: var(--app-border) !important;
+  background: rgba(11, 18, 28, 0.94) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+.apple-page [data-slot="table-header"],
+.apple-page [data-slot="table-header"] tr {
+  border-color: var(--warm-line) !important;
+  background: #131e2d !important;
+}
+
+.apple-page [data-slot="table-row"] {
+  border-color: rgba(43, 60, 82, 0.74) !important;
+  background: rgba(13, 21, 32, 0.86) !important;
+}
+
+.apple-page [data-slot="table-body"] tr:nth-child(even) {
+  background: rgba(17, 27, 41, 0.78) !important;
+}
+
+.apple-page [data-slot="table-row"]:hover {
+  background: rgba(22, 42, 70, 0.74) !important;
+}
+
+.apple-page [data-slot="table-head"] {
+  color: #91a0b3 !important;
+}
+
+.apple-page [data-slot="table-cell"] {
+  color: #e6edf6 !important;
+}
+
+.apple-page [data-slot="input"],
+.apple-page [data-slot="select-trigger"],
+.apple-page textarea,
+.apple-page select {
+  border-color: #2a3a50 !important;
+  background: #0c1420 !important;
+  color: var(--warm-ink) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025), 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.apple-page input::placeholder,
+.apple-page textarea::placeholder {
+  color: #777d7b !important;
+}
+
+.apple-page input:focus,
+.apple-page textarea:focus,
+.apple-page select:focus,
+.apple-page [data-slot="select-trigger"]:focus {
+  border-color: rgba(59, 130, 246, 0.88) !important;
+  background: #0f1a2a !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14) !important;
+}
+
+/* 浅色信息登记表在编辑时切换为深色焦点底，文字必须同步提亮。 */
+.planning-table-container input:focus,
+.planning-table-container textarea:focus {
+  color: #f8fafc !important;
+  caret-color: #f8fafc;
+}
+
+/* 浅色登记表的日期单元格进入编辑态时必须保持高对比度，避免全局深色输入框覆盖。 */
+.planning-table-container .planning-cell-editor,
+.planning-table-container .planning-cell-editor:focus {
+  border-color: #2563eb !important;
+  background: #fffdf7 !important;
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  caret-color: #991b1b !important;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.16), 0 0 0 2px rgba(37, 99, 235, 0.2) !important;
+}
+
+/* 左侧三个固定字段平时融入表格，只在获得焦点时切换为同款高对比编辑态。 */
+.planning-table-container .planning-fixed-cell-editor:focus {
+  border: 1px solid #2563eb !important;
+  background: #fffdf7 !important;
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  caret-color: #991b1b !important;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.16), 0 0 0 2px rgba(37, 99, 235, 0.2) !important;
+}
+
+/* 会议登记保持紧凑横向结构，同时提高每行的可读性与点击面积。 */
+.meeting-register-page table thead th {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  font-size: 11px !important;
+  line-height: 1.35;
+}
+
+.meeting-register-page table tbody td {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  font-size: 11px !important;
+}
+
+.meeting-register-page table tbody input,
+.meeting-register-page table tbody select,
+.meeting-register-page table tbody button {
+  min-height: 28px;
+  font-size: 11px !important;
+}
+
+.apple-page select option,
+[data-slot="select-content"] {
+  border-color: var(--warm-line) !important;
+  background: rgba(13, 21, 32, 0.995) !important;
+  color: var(--warm-ink) !important;
+}
+
+[data-slot="select-item"] {
+  color: var(--warm-copy) !important;
+}
+
+[data-slot="select-item"]:focus {
+  background: var(--bamboo-soft) !important;
+  color: var(--warm-ink) !important;
+}
+
+[data-slot="dialog-overlay"] {
+  background: rgba(2, 5, 10, 0.78) !important;
+}
+
+[data-slot="dialog-content"] {
+  border-color: var(--warm-line) !important;
+  background: rgba(14, 22, 34, 0.995) !important;
+  color: var(--warm-ink) !important;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.48) !important;
+}
+
+[data-slot="dialog-content"] :where(h1, h2, h3, h4, p, label),
+[data-slot="dialog-title"] {
+  color: var(--warm-ink) !important;
+}
+
+[data-slot="dialog-content"] :where(.text-slate-300, .text-slate-400) {
+  color: var(--warm-muted) !important;
+}
+
+[data-slot="dialog-content"] :where(input, textarea, [data-slot="select-trigger"]) {
+  border-color: #2a3a50 !important;
+  background: #0c1420 !important;
+  color: var(--warm-ink) !important;
+}
+
+.daily-register-page,
+.daily-register-page h1,
+.daily-register-page h2,
+.daily-register-page td,
+.daily-register-page th {
+  color: var(--warm-ink) !important;
+}
+
+.daily-register-page > .bg-slate-800,
+.daily-register-page > div.bg-slate-800,
+.apple-page .rounded-lg.border.bg-slate-800,
+.apple-page .rounded-xl.border.bg-slate-800 {
+  border-color: var(--app-border) !important;
+  background: linear-gradient(145deg, rgba(17, 26, 39, 0.98), rgba(12, 19, 29, 0.98)) !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.17);
+}
+
+.daily-register-page p,
+.daily-register-page .text-slate-400,
+.apple-page .rounded-lg.border.bg-slate-800 :where(.text-slate-300, .text-slate-400),
+.apple-page .rounded-xl.border.bg-slate-800 :where(.text-slate-300, .text-slate-400) {
+  color: var(--warm-muted) !important;
+}
+
+.daily-register-page [class*="border-slate-7"],
+.daily-register-page [class*="border-slate-6"] {
+  border-color: rgba(74, 86, 92, 0.62) !important;
+}
+
+.daily-register-page button[data-variant="ghost"]:hover {
+  color: var(--warm-ink) !important;
+  background: rgba(59, 130, 246, 0.13) !important;
+}
+
+.apple-topbar h2,
+.apple-topbar span:not([class*="bg-"]) {
+  color: var(--warm-ink) !important;
+}
+
+/* 作战台式业务页面：参考页的信息层级，而非复制具体功能 */
+.ops-page {
+  min-height: 100%;
+  color: var(--warm-ink);
+}
+
+.ops-page :where(h1, h2, h3, [data-slot="card-title"]) {
+  font-family: var(--font-sans) !important;
+}
+
+.ops-page .ops-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 2px 0 4px;
+}
+
+.ops-page .ops-kicker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 5px;
+  color: #60a5fa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ops-page .ops-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #3b82f6;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.65);
+}
+
+.ops-page .ops-title {
+  color: #f8fafc !important;
+  font-family: var(--font-sans) !important;
+  font-size: 21px !important;
+  font-weight: 750 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.ops-page .ops-subtitle {
+  margin-top: 4px;
+  color: #768398 !important;
+  font-size: 12px;
+}
+
+.ops-page .ops-filter-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(62, 83, 111, 0.64) !important;
+  border-radius: 13px !important;
+  background: linear-gradient(135deg, rgba(17, 27, 42, 0.96), rgba(12, 20, 31, 0.96)) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.15);
+}
+
+.ops-page .ops-filter-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(#3b82f6, #8b5cf6);
+}
+
+.ops-page .ops-filter-label {
+  color: #6f7d91;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ops-page .ops-section {
+  overflow: hidden;
+  border: 1px solid rgba(56, 75, 100, 0.66) !important;
+  border-radius: 14px !important;
+  background: rgba(13, 21, 33, 0.92) !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.17);
+}
+
+.ops-page .ops-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(46, 63, 84, 0.72);
+  padding: 14px 16px;
+  background: rgba(17, 27, 42, 0.72);
+}
+
+.ops-page .ops-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ops-page .ops-metric {
+  position: relative;
+  overflow: hidden;
+  min-height: 78px;
+  border: 1px solid rgba(59, 78, 103, 0.68);
+  border-radius: 12px;
+  padding: 13px 14px 12px 17px;
+  background: linear-gradient(145deg, rgba(20, 31, 47, 0.96), rgba(13, 21, 33, 0.96));
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.13);
+}
+
+.ops-page .ops-metric::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--metric-color, #3b82f6);
+}
+
+.ops-page .ops-metric strong {
+  display: block;
+  color: var(--metric-color, #60a5fa);
+  font-size: 23px;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.ops-page .ops-metric span {
+  display: block;
+  margin-top: 7px;
+  color: #8491a4;
+  font-size: 11px;
+}
+
+.ops-page .ops-metric[data-tone="green"] { --metric-color: #4ade80; }
+.ops-page .ops-metric[data-tone="amber"] { --metric-color: #f59e0b; }
+.ops-page .ops-metric[data-tone="red"] { --metric-color: #ef4444; }
+.ops-page .ops-metric[data-tone="violet"] { --metric-color: #8b5cf6; }
+
+.ops-page [data-slot="card"].status-summary-card {
+  border-color: rgba(66, 86, 113, 0.72) !important;
+}
+
+.ops-page [data-slot="card"].status-summary-card::before {
+  inset: 0 auto 0 0;
+  width: 3px;
+  height: auto;
+  border-radius: 0;
+  opacity: 1;
+  background: var(--status-color, #64748b);
+}
+
+.ops-page [data-slot="card"].status-summary-card[data-tone="green"] {
+  --status-color: #22c55e;
+  background: linear-gradient(135deg, rgba(17, 53, 41, 0.72), rgba(13, 21, 33, 0.96)) !important;
+}
+
+.ops-page [data-slot="card"].status-summary-card[data-tone="blue"] {
+  --status-color: #3b82f6;
+  background: linear-gradient(135deg, rgba(18, 43, 77, 0.76), rgba(13, 21, 33, 0.96)) !important;
+}
+
+.ops-page [data-slot="card"].status-summary-card[data-tone="slate"] {
+  --status-color: #64748b;
+}
+
+.ops-page [data-slot="card"].status-summary-card[data-tone="red"] {
+  --status-color: #ef4444;
+  background: linear-gradient(135deg, rgba(69, 24, 31, 0.70), rgba(13, 21, 33, 0.96)) !important;
+}
+
+.ops-page [data-slot="tabs-list"] {
+  max-width: 100%;
+  overflow-x: auto;
+  border-color: #27364b !important;
+  background: #0c1420 !important;
+  scrollbar-width: thin;
+}
+
+.ops-page [data-slot="tabs-trigger"] {
+  color: #8390a3 !important;
+}
+
+.ops-page [data-slot="tabs-trigger"][data-state="active"] {
+  border-color: rgba(96, 165, 250, 0.34) !important;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 15px rgba(29, 78, 216, 0.24);
+}
+
+.ops-page [data-slot="table-header"] {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.ops-page .border-dashed {
+  border-style: solid !important;
+}
+
+.ops-page [data-slot="table-row"]:hover [data-slot="table-cell"] {
+  color: #f8fafc !important;
+}
+
+.ops-page [data-slot="table-row"].status-row-completed {
+  border-left: 3px solid #22c55e !important;
+  background: rgba(16, 52, 39, 0.42) !important;
+}
+
+.ops-page [data-slot="table-row"].status-row-progress {
+  border-left: 3px solid #3b82f6 !important;
+  background: rgba(18, 43, 77, 0.44) !important;
+}
+
+.ops-page [data-slot="table-row"].status-row-alert {
+  border-left: 3px solid #ef4444 !important;
+  background: rgba(72, 24, 31, 0.42) !important;
+}
+
+.ops-page [data-slot="table-row"].status-row-warning {
+  border-left: 3px solid #f59e0b !important;
+  background: rgba(68, 45, 14, 0.42) !important;
+}
+
+.ops-page [data-slot="table-row"].status-row-pending {
+  border-left: 3px solid #64748b !important;
+}
+
+.ops-page [class*="bg-blue-600"] {
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.22);
+}
+
+.ops-page [class*="bg-green-600"] {
+  background-color: #168b51 !important;
+  box-shadow: 0 6px 15px rgba(22, 139, 81, 0.18);
+}
+
+/* 每日巡店：用不同深度的工作区和低饱和功能色降低视觉疲劳。 */
+.daily-patrol-workspace {
+  background:
+    radial-gradient(circle at 78% 8%, rgba(34, 211, 238, 0.045), transparent 28rem),
+    linear-gradient(180deg, rgba(8, 13, 22, 0.45), rgba(5, 10, 17, 0.70));
+}
+
+.daily-patrol-workspace .daily-shop-panel {
+  border-color: rgba(59, 130, 246, 0.24) !important;
+  background: linear-gradient(135deg, rgba(17, 28, 44, 0.98), rgba(12, 20, 32, 0.98)) !important;
+  box-shadow: inset 3px 0 0 rgba(59, 130, 246, 0.72), 0 14px 32px rgba(0, 0, 0, 0.16);
+}
+
+.daily-patrol-workspace .daily-sheet-toolbar {
+  border-color: rgba(139, 92, 246, 0.26) !important;
+  background: linear-gradient(135deg, rgba(20, 25, 45, 0.98), rgba(12, 20, 32, 0.98)) !important;
+  box-shadow: inset 3px 0 0 rgba(139, 92, 246, 0.78), 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.daily-tool-groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.daily-tool-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 50px;
+  padding: 6px 8px;
+  border: 1px solid rgba(100, 116, 139, 0.22);
+  border-radius: 10px;
+  background: rgba(7, 13, 23, 0.48);
+}
+
+.daily-tool-label {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding-right: 7px;
+  border-right: 1px solid rgba(148, 163, 184, 0.18);
+  color: #8290a4;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+}
+
+.daily-tool-group-edit { border-color: rgba(6, 182, 212, 0.24); }
+.daily-tool-group-cell { border-color: rgba(139, 92, 246, 0.24); }
+.daily-tool-group-row { border-color: rgba(16, 185, 129, 0.22); }
+.daily-tool-group-column { border-color: rgba(59, 130, 246, 0.24); }
+.daily-tool-group-color { border-color: rgba(244, 63, 94, 0.20); }
+.daily-tool-group-file { border-color: rgba(148, 163, 184, 0.20); }
+
+.daily-patrol-workspace .daily-sheet-grid {
+  border-color: rgba(34, 211, 238, 0.20) !important;
+  background: #08101a !important;
+  box-shadow: inset 0 3px 0 rgba(34, 211, 238, 0.42), 0 18px 38px rgba(0, 0, 0, 0.22) !important;
+}
+
+.daily-patrol-workspace .daily-sheet-grid thead tr {
+  background: #17243a !important;
+}
+
+.daily-patrol-workspace .daily-sheet-grid tbody tr:nth-child(odd) {
+  background: #101a28 !important;
+}
+
+.daily-patrol-workspace .daily-sheet-grid tbody tr:nth-child(even) {
+  background: #0b1420 !important;
+}
+
+.daily-patrol-workspace .daily-sheet-grid tbody tr:hover {
+  background: #16243a !important;
+}
+
+/* 全站下拉箭头：统一使用深红色，提高与控件内容的区分度。 */
+.apple-page select:not([multiple]) {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2rem !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23b91c1c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.6rem center !important;
+  background-size: 14px 14px !important;
+}
+
+.apple-page [data-slot="select-trigger"] > svg:last-child,
+[data-slot="select-trigger"] [data-slot="select-icon"] svg {
+  color: #b91c1c !important;
+  stroke: #b91c1c !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 1100px) {
+  .daily-tool-group { flex: 1 1 auto; }
+}
+
+@media (max-width: 900px) {
+  .ops-page .ops-page-header { align-items: flex-start; flex-direction: column; }
+  .ops-page .ops-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

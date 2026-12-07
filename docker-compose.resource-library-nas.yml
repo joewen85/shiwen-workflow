@@ -1,0 +1,11 @@
+services:
+  workflow-platform:
+    environment:
+      RESOURCE_LIBRARY_STORAGE_DIR: /var/lib/workflow-resource-library
+      RESOURCE_LIBRARY_REQUIRE_ACTIVATION: "1"
+    volumes:
+      - type: bind
+        source: /volume1/workflow-library-data
+        target: /var/lib/workflow-resource-library
+        bind:
+          create_host_path: false

@@ -1,0 +1,15 @@
+node_modules
+.next
+dist
+.git
+.github
+.env
+.env.*
+!.env.example
+*.log
+coverage
+_codex-backups
+backups
+.DS_Store
+
+.workflow-data

@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Enable pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@9.0.0 --activate
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check
+        run: pnpm ts-check
+
+      - name: Check project layout
+        run: node --test scripts/project-layout.test.mjs
+
+      # The exported Coze baseline currently contains legacy ESLint errors.
+      # Keep the report visible while allowing the production build check to run.
+      - name: Lint report (legacy baseline)
+        continue-on-error: true
+        run: pnpm lint:build
+
+      - name: Build
+        run: pnpm next build
+        env:
+          COZE_PROJECT_ENV: PROD
